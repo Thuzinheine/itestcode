@@ -1,0 +1,42 @@
+{
+  "name": "football-odds-matcher-comparator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node ./node_modules/tsx/dist/cli.mjs dev-server.ts",
+    "build": "node ./node_modules/vite/bin/vite.js build && node ./scripts/build-server.mjs",
+    "build:web": "node ./node_modules/vite/bin/vite.js build && node ./scripts/build-server.mjs",
+    "start": "node index.server.js",
+    "clean": "node -e \"const fs=require('fs'); ['dist','server.js','index.server.js'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\"",
+    "lint": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "validate:teams": "node ./node_modules/tsx/dist/cli.mjs scripts/validate-team-names.ts",
+    "teams:pull": "node ./node_modules/tsx/dist/cli.mjs scripts/pull-team-names.ts",
+    "teams:compile": "node ./node_modules/tsx/dist/cli.mjs scripts/compile-team-names.ts",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.2",
+    "vite": "^8.3.0"
+  }
+}
